@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krithika's Home Food | Authentic Spice Powders</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <h1><span class="logo-icon">🌿</span> Krithika's Home Food</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li class="cart-icon">
+                        <a href="#" id="cartBtn">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2 class="hero-title">Authentic Homemade <span class="highlight">Spice Powders</span></h2>
+            <p class="hero-subtitle">Made with love, tradition, and the finest ingredients</p>
+            <a href="#products" class="btn-hero">Shop Now</a>
+        </div>
+        <div class="hero-bg-animation">
+            <div class="floating-spice spice1">🌿</div>
+            <div class="floating-spice spice2">🍂</div>
+            <div class="floating-spice spice3">✨</div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Premium Spice Powders</h2>
+                <p class="section-subtitle">500g each • Made with traditional recipes • 100% Natural</p>
+            </div>
+            
+            <div class="products-grid" id="productsContainer">
+                <!-- Products will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" id="closeCartBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be added here -->
+            <p class="empty-cart-msg">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="total-amount">₹0</span>
+            </div>
+            <button class="btn-checkout" id="checkoutBtn">Proceed to Checkout</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Checkout Details</h3>
+                <button class="close-modal" id="closeCheckoutModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="customerForm" class="checkout-form">
+                <div class="form-group">
+                    <label for="customerName">Full Name *</label>
+                    <input type="text" id="customerName" class="form-control" required placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customerEmail">Email *</label>
+                        <input type="email" id="customerEmail" class="form-control" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Phone *</label>
+                        <input type="tel" id="customerPhone" class="form-control" required placeholder="9876543210">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerAddress">Shipping Address *</label>
+                    <textarea id="customerAddress" class="form-control" rows="3" required placeholder="Flat No, Building, Street, Area"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customerCity">City *</label>
+                        <input type="text" id="customerCity" class="form-control" required placeholder="City">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerState">State *</label>
+                        <input type="text" id="customerState" class="form-control" required placeholder="State">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customerPincode">Pincode *</label>
+                        <input type="text" id="customerPincode" class="form-control" required placeholder="600001">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerLandmark">Landmark (Optional)</label>
+                        <input type="text" id="customerLandmark" class="form-control" placeholder="Nearby landmark">
+                    </div>
+                </div>
+                
+                <div class="order-summary">
+                    <h4>Order Summary</h4>
+                    <div class="summary-item">
+                        <span>Subtotal (<span id="itemCount">0</span> items)</span>
+                        <span>₹<span id="subtotalAmount">0</span></span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Shipping</span>
+                        <span>₹50</span>
+                    </div>
+                    <div class="summary-item total">
+                        <span>Total Amount</span>
+                        <span>₹<span id="totalWithShipping">0</span></span>
+                    </div>
+                </div>
+                
+                <div class="payment-methods">
+                    <h4>Select Payment Method</h4>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="razorpay" checked>
+                            <div class="payment-content">
+                                <i class="fas fa-credit-card"></i>
+                                <span>Pay Online (Razorpay)</span>
+                            </div>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="cod">
+                            <div class="payment-content">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span>Cash on Delivery (COD)</span>
+                                <small>Extra ₹30 COD charge</small>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-submit" id="placeOrderBtn">
+                    <i class="fas fa-lock"></i> Place Order
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Order Placed Successfully!</h3>
+            <p id="successMessage">Thank you for your order. Your payment has been processed successfully.</p>
+            <p><strong>Order ID:</strong> <span id="orderIdDisplay"></span></p>
+            <p>Your order will be shipped within 2-3 business days.</p>
+            <button class="btn-modal" id="closeModalBtn">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-title">Our Story</h2>
+                <p>Krithika's Home Food brings you authentic, homemade spice powders made with traditional recipes passed down through generations. Each product is carefully prepared with love, using the finest ingredients to bring the true taste of Indian cuisine to your kitchen.</p>
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon">🌿</div>
+                        <h4>100% Natural</h4>
+                        <p>No preservatives or artificial additives</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">👩‍🍳</div>
+                        <h4>Homemade</h4>
+                        <p>Prepared with traditional home recipes</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">✨</div>
+                        <h4>Premium Quality</h4>
+                        <p>Finest ingredients, carefully selected</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h2 class="section-title">Contact Us</h2>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Address</h4>
+                                <p>Borabanda safdar nagar,<br>Hyderabad, Telangana 500018</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Phone</h4>
+                                <p>+91 98765 43210</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p>Himanshu7330656345@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3><span class="logo-icon">🌿</span> Krithika's Home Food</h3>
+                    <p>Authentic Homemade Spice Powders</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#products">Products</a>
+                    <a href="#about">About</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Krithika's Home Food. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Razorpay Script -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
